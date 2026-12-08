@@ -2,6 +2,8 @@
 
 **COMP 690 — Systems Principles**
 
+[Open NeuroLab](https://neurolab-comp690.streamlit.app/)
+
 NeuroLab is an interactive Streamlit application that explores how computer systems process neural signals. It replays a recorded mouse brain signal through activity detection, classification, and simulated output, then measures latency, throughput, and deadline misses.
 
 The project compares a sequential pipeline with a multiprocessing pipeline and examines how arrival rate, channel count, computation, and coordination affect performance.
@@ -27,7 +29,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### Prepare the recording
+### Recording data
 
 The prepared recording and its metadata are included so the application can run immediately after installation:
 
@@ -81,7 +83,7 @@ Run the tests that use synthetic fixtures without downloading the recording or r
 python -m pytest tests -q -m "not local_assets"
 ```
 
-The `local_assets` test modules cover the recording-backed website and historical evidence. To run the full suite in the original local environment, restore the recording, local Streamlit configuration, and these complete evidence directories:
+The `local_assets` test modules cover the recording-backed website and historical evidence. To run the full suite, restore these complete original research evidence directories:
 
 ```text
 results/runtime_study/stage2_main/
