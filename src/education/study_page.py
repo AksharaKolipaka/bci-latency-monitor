@@ -4,6 +4,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from src.studies import conditions,list_studies,get_study_status,load_study
 from src.experiments import ExperimentError,get_evidence,list_historical,load_historical
+from src.experiments.storage import ROOT
 from .homepage import navigate
 from .site_content import EXPERIMENTS,INVESTIGATIONS,STEPS,ARRIVAL_STEPS,OVERHEAD_STEPS,RESEARCH_QUESTIONS,RESEARCH_HYPOTHESES
 from .site_state import lesson,spec_for,selection,new_request,submit_study
@@ -341,6 +342,9 @@ def results(kind,flow,service):
 def diagnostics():
     with st.expander('Saved research diagnostics · historical only'):
         st.write('Compute-only, timer-floor, startup and instrumentation measurements have distinct endpoints. They are saved diagnostics, not additional live investigations.')
+        if not (ROOT/'results/runtime_study/stage2_main/validation.json').is_file():
+            st.info('Saved historical diagnostics are unavailable on this deployment. All four live experiments remain available above.')
+            return
         choice=st.selectbox('Diagnostic',['Compute-only','Timer floor','Startup','Instrumentation'],key='diagnostic_choice')
         if st.button('Load validated diagnostic',key='load_diagnostic'):
             try:

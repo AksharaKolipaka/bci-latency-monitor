@@ -33,7 +33,10 @@ from experiments.runtime_measurement import SCHEMA, write_json, sha256
 
 def environment():
     def query(key):
-        p = subprocess.run(["sysctl", "-n", key], text=True, capture_output=True)
+        try:
+            p = subprocess.run(["sysctl", "-n", key], text=True, capture_output=True)
+        except OSError as exc:
+            return {"value": None, "error": str(exc)}
         return {"value": p.stdout.strip() if p.returncode == 0 else None,
                 "error": p.stderr.strip() if p.returncode else None}
     return {"recorded_utc": datetime.now(timezone.utc).isoformat(), "platform": platform.platform(),

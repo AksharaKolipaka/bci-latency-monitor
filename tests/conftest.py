@@ -3,6 +3,12 @@ import numpy as np
 import pytest
 
 
+def pytest_configure(config):
+    config.addinivalue_line(
+        "markers", "local_assets: requires the recording and/or original historical evidence"
+    )
+
+
 @pytest.fixture(scope="session")
 def engine_data(tmp_path_factory):
     """Allen-shaped test fixture; never used for reported real-data demonstrations."""

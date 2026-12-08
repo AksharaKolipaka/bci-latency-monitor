@@ -1,4 +1,4 @@
-# Tested direct dependencies for Python 3.10.
+# Direct dependencies for the Python 3.11 Streamlit deployment.
 # AllenSDK is needed only in a separate offline data-preparation environment.
 numpy==1.23.5
 pandas==1.5.3

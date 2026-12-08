@@ -1,0 +1,57 @@
+[server]
+enableStaticServing = true
+
+[theme]
+base = "light"
+primaryColor = "#526645"
+backgroundColor = "#fefae0"
+secondaryBackgroundColor = "#e9edc9"
+textColor = "#26332B"
+font = "Figtree, sans-serif"
+headingFont = "Figtree, sans-serif"
+codeFont = "Figtree, sans-serif"
+baseFontSize = 16
+baseFontWeight = 400
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+buttonRadius = "0.35rem"
+baseRadius = "0.35rem"
+borderColor = "#ccd5ae"
+
+# Keep native notices inside the same accessible sage/cream palette.
+blueColor = "#526645"
+blueBackgroundColor = "#e9edc9"
+blueTextColor = "#26332B"
+greenColor = "#526645"
+greenBackgroundColor = "#e9edc9"
+greenTextColor = "#26332B"
+yellowColor = "#865431"
+yellowBackgroundColor = "#faedcd"
+yellowTextColor = "#26332B"
+redColor = "#865431"
+redBackgroundColor = "#faedcd"
+redTextColor = "#26332B"
+
+
+[[theme.fontFaces]]
+family = "Figtree"
+url = "app/static/fonts/Figtree-Regular.ttf"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Figtree"
+url = "app/static/fonts/Figtree-Medium.ttf"
+weight = 500
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Figtree"
+url = "app/static/fonts/Figtree-SemiBold.ttf"
+weight = 600
+style = "normal"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
